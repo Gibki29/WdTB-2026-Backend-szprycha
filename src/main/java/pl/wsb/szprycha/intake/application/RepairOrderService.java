@@ -35,6 +35,18 @@ public class RepairOrderService {
         return RepairOrderResponseDTO.from(find(id));
     }
 
+    public List<RepairOrderResponseDTO> searchByPhone(String phone) {
+        return repairOrders.findByCustomer_Phone(phone).stream().map(RepairOrderResponseDTO::from).toList();
+    }
+
+    // zmiana statusu zgłoszenia; zapis dzieje się przy zakończeniu transakcji (dirty checking)
+    @Transactional
+    public RepairOrderResponseDTO changeStatus(Long id, RepairStatus status) {
+        RepairOrder order = find(id);
+        order.changeStatus(status);
+        return RepairOrderResponseDTO.from(order);
+    }
+
     // nowe zgłoszenie ma zawsze status RECEIVED i nie ma wyceny (wycena powstaje po diagnozie)
     @Transactional
     public RepairOrderResponseDTO create(NewRepairOrderRequestDTO request) {

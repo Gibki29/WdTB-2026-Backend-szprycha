@@ -87,4 +87,9 @@ public class RepairOrder {
     public List<RepairTask> getTasks() {
         return tasks;
     }
+
+    // zmiana statusu jako zachowanie encji, a nie goły setter
+    public void changeStatus(RepairStatus status) {
+        this.status = status;
+    }
 }
